@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAP Business One QA 整併版(2026-12-24)</title>
+<meta name="claude:search" content="SAP Business One QA 整併版:2026-12-24 DEMO會議 56 題(提問人 Angel/Kwei/Ping)與 Stanley 提問清單 24 題,整併為 54 題;相同或類似題目合併為同一筆,各來源題目敘述分別條列;來源以提問人(Angel/Kwei/Ping)與 Stanley 標記,支援分類與來源篩選。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+
+/* 設計方向:沿用 sap-b1-qa-v2 的 SAP 藍學習筆記文件;淺色冷灰底 + 白色卡片,深色模式對應 */
+:root {
+  color-scheme: light;
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --fg: #1c2733;
+  --muted: #5c6b7a;
+  --line: #dde4ec;
+  --accent: #0a6ed1;
+  --accent-ink: #085aae;
+  --accent-soft: #e3effb;
+  --on-accent: #ffffff;
+  --good: #1a7f4e;
+  --good-bg: #e6f4ec;
+  --warn: #946a00;
+  --warn-bg: #faf1d8;
+  --code-bg: #edf1f6;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0f151c;
+    --surface: #161e27;
+    --fg: #e4ecf3;
+    --muted: #94a3b2;
+    --line: #2a3542;
+    --accent: #5aa7ef;
+    --accent-ink: #8cc2f7;
+    --accent-soft: #14324e;
+    --on-accent: #0f151c;
+    --good: #56c28a;
+    --good-bg: #12291c;
+    --warn: #d9a93c;
+    --warn-bg: #33280d;
+    --code-bg: #222e3b;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f151c;
+  --surface: #161e27;
+  --fg: #e4ecf3;
+  --muted: #94a3b2;
+  --line: #2a3542;
+  --accent: #5aa7ef;
+  --accent-ink: #8cc2f7;
+  --accent-soft: #14324e;
+  --on-accent: #0f151c;
+  --good: #56c28a;
+  --good-bg: #12291c;
+  --warn: #d9a93c;
+  --warn-bg: #33280d;
+  --code-bg: #222e3b;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "Noto Sans TC", "Microsoft JhengHei", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  line-height: 1.75;
+  padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 24px 36px;
+}
+.wrap { max-width: 780px; margin-inline: auto; min-width: 0; }
+[hidden] { display: none !important; }
+
+header.page { display: flex; flex-direction: column; gap: 8px; padding-bottom: 6px; }
+.eyebrow { font-size: 0.8rem; color: var(--muted); letter-spacing: 0.12em; margin: 0; }
+h1 { font-size: 1.65rem; margin: 0; text-wrap: balance; }
+.sub { color: var(--muted); margin: 0; font-size: 0.95rem; }
+
+.toolbar { display: flex; flex-direction: column; gap: 10px; padding-block: 14px 18px; }
+.chip-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.chip-row .row-lbl { font-size: 0.8rem; color: var(--muted); letter-spacing: 0.06em; min-width: 3.2em; }
+.chip {
+  font: inherit; font-size: 0.85rem; line-height: 1.4;
+  padding: 5px 14px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--muted);
+  cursor: pointer;
+}
+.chip:hover { border-color: var(--accent); color: var(--accent); }
+.chip.active { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.count { color: var(--muted); font-size: 0.85rem; margin: 0; font-variant-numeric: tabular-nums; }
+
+main.stack { display: flex; flex-direction: column; gap: 16px; }
+.cat-sep { margin: 10px 0 0; font-size: 0.82rem; font-weight: 700; color: var(--accent-ink); letter-spacing: 0.08em; border-top: 1px solid var(--line); padding-top: 12px; }
+
+article.qa {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px 22px;
+  display: flex; flex-direction: column; gap: 13px;
+  min-width: 0;
+}
+article.qa.todo { border-style: dashed; background: transparent; }
+.qa-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.qa-num { font-weight: 700; color: var(--accent); font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+.qa-cat { font-size: 0.75rem; font-weight: 500; color: var(--accent-ink); background: var(--accent-soft); padding: 2px 10px; border-radius: 999px; letter-spacing: 0.05em; }
+.qa-badge { font-size: 0.72rem; font-weight: 500; color: var(--muted); border: 1px dashed var(--line); padding: 2px 10px; border-radius: 999px; letter-spacing: 0.05em; }
+.qa-badge.done { color: var(--good); border: 1px solid var(--good); background: var(--good-bg); }
+.qa-badge.tbd { color: var(--warn); border: 1px solid var(--warn); background: var(--warn-bg); }
+article.qa h2 { font-size: 1.15rem; margin: 0; line-height: 1.5; text-wrap: balance; }
+
+.verdict { background: var(--accent-soft); border-radius: 10px; padding: 11px 16px; min-width: 0; }
+.verdict .lbl { display: block; font-size: 0.75rem; font-weight: 700; color: var(--accent-ink); letter-spacing: 0.08em; margin-bottom: 3px; }
+.verdict p { margin: 0; }
+.verdict p + p { margin-top: 6px; }
+.verdict.todo { background: transparent; border: 1px dashed var(--warn); color: var(--muted); }
+.verdict.todo .lbl { color: var(--warn); }
+
+article.qa ul { margin: 0; padding-left: 1.25em; display: flex; flex-direction: column; gap: 7px; }
+article.qa li::marker { color: var(--accent); }
+article.qa li { min-width: 0; }
+
+.note { border-radius: 10px; padding: 11px 16px; font-size: 0.95rem; min-width: 0; }
+.note p { margin: 0; }
+.note .lbl { font-weight: 700; margin-right: 6px; }
+.note.tip { background: var(--good-bg); }
+.note.tip .lbl { color: var(--good); }
+.note.warn { background: var(--warn-bg); }
+.note.warn .lbl { color: var(--warn); }
+.note ul { margin: 6px 0 0; padding-left: 1.25em; display: flex; flex-direction: column; gap: 6px; }
+
+code {
+  font-family: inherit;
+  background: var(--code-bg);
+  border-radius: 5px;
+  padding: 1px 6px;
+  font-size: 0.92em;
+  white-space: nowrap;
+}
+
+footer.page { margin-top: 26px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; }
+footer.page p { margin: 0 0 4px; }
+
+@media (max-width: 480px) {
+  h1 { font-size: 1.4rem; }
+  article.qa { padding: 16px 16px; }
+}
+
+/* ---- 整併版新增:來源 pill、題目敘述區塊(群組標題沿用原檔 .cat-sep) ---- */
+.src-pills { display: inline-flex; gap: 6px; }
+.src-pill { font-size: 0.72rem; font-weight: 500; line-height: 1; padding: 4px 10px; border-radius: 999px; letter-spacing: 0.05em; }
+.src-pill.person { color: var(--accent-ink); border: 1px solid var(--accent); background: var(--accent-soft); }
+.src-pill.stanley { color: var(--good); border: 1px solid var(--good); background: var(--good-bg); }
+.qsrc { background: var(--code-bg); border-radius: 10px; padding: 12px 16px; }
+.qsrc-lbl { display: block; font-size: 0.75rem; font-weight: 700; color: var(--muted); letter-spacing: 0.08em; margin-bottom: 6px; }
+.qsrc ul { margin: 0; padding-left: 1.25em; display: flex; flex-direction: column; gap: 6px; font-size: 0.92rem; }
+.qsrc b { font-weight: 700; margin-right: 4px; white-space: nowrap; }
+.qsrc .t-person { color: var(--accent-ink); }
+.qsrc .t-stanley { color: var(--good); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="page">
+    <p class="eyebrow">SAP_B1_Learning · 學習筆記</p>
+    <h1>SAP Business One QA 整併版(2026-12-24)</h1>
+    <p class="sub">2026-12-24 DEMO會議 56 題(提問人 Angel/Kwei/Ping)與 Stanley 提問清單 24 題,整併為 54 題:相同或類似題目合併為同一筆、各來源題目敘述分別條列,不同內容各自獨立成卡。整理日期:2026-12-28。</p>
+  </header>
+
+  <div class="toolbar">
+    <div class="chip-row" role="group" aria-label="依分類篩選題目">
+      <span class="row-lbl">分類</span>
+      <button class="chip active" data-cat="all" aria-pressed="true">全部</button>
+      <button class="chip" data-cat="sales" aria-pressed="false">銷售</button>
+      <button class="chip" data-cat="inv" aria-pressed="false">庫存流程</button>
+    </div>
+    <div class="chip-row" role="group" aria-label="依來源篩選題目">
+      <span class="row-lbl">來源</span>
+      <button class="chip active" data-src="all" aria-pressed="true">全部</button>
+      <button class="chip" data-src="angel" aria-pressed="false">Angel</button>
+      <button class="chip" data-src="kwei" aria-pressed="false">Kwei</button>
+      <button class="chip" data-src="ping" aria-pressed="false">Ping</button>
+      <button class="chip" data-src="stanley" aria-pressed="false">Stanley</button>
+    </div>
+    <p class="count" id="count">共 54 題</p>
+  </div>
+
+  <main class="stack" id="list">
+
+    <div class="cat-sep" data-cat="sales">銷售・正向流程・單據與折扣設定</div>
+
+    <article class="qa" data-cat="sales" data-person="angel" data-src="angel">
+      <div class="qa-head"><span class="qa-num">(1)</span><span class="qa-cat">銷售</span><span class="src-pills"><span class="src-pill person">Angel</span></span><span class="qa-badge done">已回覆</span></div>
+      <h2>Angel-如何通知客戶進行報價,外文版本可輸出?</h2>
+      <div class="verdict"><span class="lbl">快速結論</span><p>已回覆:利用「文件輸出」將報價單輸出後,請客戶簽回確認。</p></div>
+    </article>
+
+    <article class="qa todo" data-cat="sales" data-person="angel" data-src="angel stanley" data-topics="t-151d5b168a8c5be2 t-e2dfee1a2db46eaa">
+      <div class="qa-head"><span class="qa-num">(2)</span><span class="qa-cat">銷售</span><span class="src-pills"><span class="src-pill person">Angel</span><span class="src-pill stanley">Stanley</span></span><span class="qa-badge done">已示範</span><span class="qa-badge tbd">待補</span></div>
+      <h2>銷售報價／訂單之折扣輸入與處理</h2>
+      <div class="qsrc"><span class="qsrc-lbl">題目敘述</span>
+        <ul>
+          <li><b class="t-person">Angel·原#2</b>報價需要折扣應該如何處理?</li>
+          <li><b class="t-person">Angel·原#3</b>行折扣或整單折扣如何與客戶建議使用?</li>
+          <li><b class="t-stanley">Stanley</b>銷售報價單與銷售訂單之「折扣」輸入方式(列折扣與整張折扣之差異)。</li>
+        </ul>
+      </div>
+      <div class="verdict"><span class="lbl">快速結論</span><p>已示範:可利用單據上的「行折扣」或「整單折扣」欄位處理折扣。</p></div>
+      <div class="verdict todo"><span class="lbl">待補 / TBD</span><p>行折扣與整單折扣如何搭配客戶建議使用,尚待補齊。</p></div>
+      <div class="note tip"><p><span class="lbl">建議</span>先採用「行折扣」,後續對帳最清楚,處理退貨或折讓時才不會混亂。</p></div>
+    </article>
+
+    <article class="qa todo" data-cat="sales" data-person="ping" data-src="ping stanley" data-topics="t-61ab92d1da85b027 t-b45d286907b3beb5">
+      <div class="qa-head"><span class="qa-num">(3)</span><span class="qa-cat">銷售</span><span class="src-pills"><span class="src-pill person">Ping</span><span class="src-pill stanley">Stanley</span></span><span class="qa-badge done">已示範</span><span class="qa-badge tbd">待補</span></div>
+      <h2>單據「補充代碼」欄位之用途與編號設定</h2>
+      <div class="qsrc"><span class="qsrc-lbl">題目敘述</span>
+        <ul>
+          <li><b class="t-person">Ping·原#38</b>銷售報價中有一個「補充代碼」欄位,其功能為何?</li>
+          <li><b class="t-person">Ping·原#39</b>文件設定中,補充代碼中的設定,可以年／月／日+序號嗎?</li>
+          <li><b class="t-stanley">Stanley</b>單據補充代碼欄位之用途與設定(如是否可設為年月日流水編)。</li>
+        </ul>
+      </div>
+      <div class="verdict"><span class="lbl">快速結論</span><p>已演示:文件編號設定,可以針對內部文件管理的補充設定。</p></div>
+      <div class="verdict todo"><span class="lbl">待補 / TBD</span><p>補充代碼可否設定為「年／月／日 + 序號」,尚待補齊。</p></div>
+    </article>
+
+    <article class="qa" data-cat="sales" data-person="ping" data-src="ping stanley" data-topics="t-0ba13a3d82b7ffe3">
+      <div class="qa-head"><span class="qa-num">(4)</span><span class="qa-cat">銷售</span><span class="src-pills"><span class="src-pill person">Ping</span><span class="src-pill stanley">Stanley</span></span><span class="qa-badge done">已回覆</span></div>
+      <h2>「客戶參考號碼」之記錄功能與應用時機</h2>
+      <div class="qsrc"><span class="qsrc-lbl">題目敘述</span>
+        <ul>
+          <li><b class="t-person">Ping·原#31</b>銷售訂單與客戶採購單據記錄功能?</li>
+          <li><b class="t-stanley">Stanley</b>「客戶參考號碼」之功用與應用時機。</li>
+        </ul>
+      </div>
+      <div class="verdict"><span class="lbl">快速結論</span><p>已回覆:可以使用銷售訂單中的「客戶參考號碼」欄位,來記錄對方(客戶)的採購單號。</p></div>
+    </article>
+
+    <article class="qa todo" data-cat="sales" data-person="ping" data-src="ping stanley" data-topics="t-e6f1e67c02f01615">
+      <div class="qa-head"><span class="qa-num">(5)</span><span class="qa-cat">銷售</span><span class="src-pills"><span class="src-pill person">Ping</span><span class="src-pill stanley">Stanley</span></span><span class="qa-badge tbd">待補</span></div>
+      <h2>服務類型與項目類型單據可否合併為同一張交貨單?</h2>
+      <div class="qsrc"><span class="qsrc-lbl">題目敘述</span>
+        <ul>
+          <li><b class="t-person">Ping·原#32</b>服務類型的單據與項目類型,兩張銷售訂單是否可以合併成同一張交貨單?</li>
+          <li><b class="t-stanley">Stanley</b>項目類型(Item)與服務類型(Service)文件是否可以進行合併。</li>
+        </ul>
+      </div>
+      <div class="verdict todo"><span class="lbl">待補 / TBD</span><p>服務類型與項目類型銷售訂單可否合併為同一張交貨單,尚待補齊。</p></div>
+    </article>
+
+    <article class="qa todo" data-cat="sales" data-person="kwei" data-src="kwei">
+      <div class="qa-head"><span class="qa-num">(6)</span><span class="qa-cat">銷售</span><span class="src-pills"><span class="src-pill person">Kwei</span></span><span class="qa-badge tbd">待補</span></div>
+      <h2>Kwei-銷售訂單中,什麼情境下適合用「服務」?</h2>
+      <div class="verdict todo"><span class="lbl">待補 / TBD</span><p>尚待補齊。</p></div>
+      <div class="note tip"><p><span class="lbl">暫回覆</span>建議直接設定一個項目主檔、不要勾選存貨項目,並在項目主檔中直接設定會計科目,避免打單人員不清楚。</p></div>
+    </article>
+
+    <article class="qa" data-cat="sales" data-person="kwei" data-src="kwei">
+      <div class="qa-head"><span class="qa-num">(7)</span><span class="qa-cat">銷售</span><span class="src-pills"><span class="src-pill person">Kwei</span></span><span class="qa-badge done">已回覆</span></div>
+      <h2>Kwei-怎麼確定客戶已經下訂單了?</h2>
+      <div class="verdict"><span class="lbl">快速結論</span><p>已回覆:客戶簽回報價單,依照報價單內容,由業務在系統上新增銷售訂單。</p></div>
+    </article>
+
+    <article class="qa" data-cat="sales" data-person="angel" data-src="angel">
+      <div class="qa-head"><span class="qa-num">(8)</span><span class="qa-cat">銷售</span><span class="src-pills"><span class="src-pill person">Angel</span></span><span class="qa-badge done">已回覆</span></div>
+      <h2>Angel-文件日期?</h2>
+      <div class="verdict"><span class="lbl">快速結論</span><p>已回覆:就是建立(創建)日期。</p></div>
+    </article>
+
+    <article class="qa" data-cat="sales" data-person="angel" data-src="angel">
+      <div class="qa-head"><span class="qa-num">(9)</span><span class="qa-cat">銷售</span><span class="src-pills"><span class="src-pill person">Angel</span></span><span class="qa-badge done">已回覆</span></div>
+      <h2>Angel-過帳日期?</h2>
+      <div class="verdict"><span class="lbl">快速結論</span><p>已回覆:文件日基本等於過帳日,但可依據開帳需求進行調整。</p></div>
+    </article>
+
+    <div class="cat-sep" data-cat="sales">銷售・正向流程・價格、信用與交易條件</div>
+
+    <article class="qa todo" data-cat="sales" data-person="kwei" data-src="kwei stanley" data-topics="t-9ffb1ef867de434d">
+      <div class="qa-head"><span class="qa-num">(10)</span><span class="qa-cat">銷售</span><span class="src-pills"><span class="src-pill person">Kwei</span><span class="src-pill stanley">Stanley</span></span><span class="qa-badge tbd">待補</span></div>
+      <h2>歷史報價／銷售單價之查詢方式</h2>
+      <div class="qsrc"><span class="qsrc-lbl">題目敘述</span>
+        <ul>
+          <li><b class="t-person">Kwei·原#19</b>如何查詢該品項是否曾經報價或賣給這家客戶?價格多少?</li>
+          <li><b class="t-stanley">Stanley</b>報價單歷史單價之查詢方式。</li>
+        </ul>
+      </div>
+      <div class="verdict todo"><span class="lbl">待補 / TBD</span><p>歷史報價／銷售價格的查詢方式,尚待補齊。</p></div>
+    </article>
+
+    <article class="qa" data-cat="sales" data-person="angel" data-src="angel">
+      <div class="qa-head"><span class="qa-num">(11)</span><span class="qa-cat">銷售</span><span class="src-pills"><span class="src-pill person">Angel</span></span><span class="qa-badge done">已回覆</span></div>
+      <h2>Angel-如果收款完成,信用額度是否可以調回?</h2>
+      <div class="verdict"><span class="lbl">快速結論</span><p>已回覆:可以。</p></div>
+    </article>
+
+    <article class="qa todo" data-cat="sales" data-person="stanley" data-src="stanley">
+      <div class="qa-head"><span class="qa-num">(12)</span><span class="qa-cat">銷售</span><span class="src-pills"><span class="src-pill stanley">Stanley</span></span><span class="qa-badge tbd">待補</span></div>
+      <h2>信用額度的計算邏輯與啟用時機(包含是否可從銷售訂單階段即開始計算)</h2>
+      <div class="verdict todo"><span class="lbl">待補 / TBD</span><p>尚待補齊。</p></div>
+    </article>
+
+    <article class="qa" data-cat="sales" data-person="angel" data-src="angel stanley" data-topics="t-bb170547c6e193b2">
+      <div class="qa-head"><span class="qa-num">(13)</span><span class="qa-cat">銷售</span><span class="src-pills"><span class="src-pill person">Angel</span><span class="src-pill stanley">Stanley</span></span><span class="qa-badge done">已回覆</span></div>
+      <h2>付款條件與付款日期之計算</h2>
+      <div class="qsrc"><span class="qsrc-lbl">題目敘述</span>
+        <ul>
+          <li><b class="t-person">Angel·原#12</b>付款日期如何計算?例如範例月結30&gt;1/30</li>
+          <li><b class="t-stanley">Stanley</b>付款條件之基礎商業邏輯概念。</li>
+        </ul>
+      </div>
+      <div class="verdict"><span class="lbl">快速結論</span><p>已回覆:以月結30為例,12月底 + 30天 = 1/30。</p></div>
+    </article>
+
+    <article class="qa" data-cat="sales" data-person="angel" data-src="angel">
+      <div class="qa-head"><span class="qa-num">(14)</span><span class="qa-cat">銷售</span><span class="src-pills"><span class="src-pill person">Angel</span></span><span class="qa-badge done">已示範</span></div>
+      <h2>Angel-可自定義到期日?</h2>
+      <div class="verdict"><span class="lbl">快速結論</span><p>已示範:可以,到期日可調整。</p></div>
+    </article>
+
+    <article class="qa" data-cat="sales" data-person="angel" data-src="angel">
+      <div class="qa-head"><span class="qa-num">(15)</span><span class="qa-cat">銷售</span><span class="src-pills"><span class="src-pill person">Angel</span></span><span class="qa-badge">討論擴大</span></div>
+      <h2>Angel-業務單據出現小數點,可調整?</h2>
+      <div class="verdict"><span class="lbl">快速結論</span><p>討論擴大:延展到幣別設定、捨入選項等;並發現測試區設定不全。</p></div>
+    </article>
+
+    <article class="qa todo" data-cat="sales" data-person="stanley" data-src="stanley">
+      <div class="qa-head"><span class="qa-num">(16)</span><span class="qa-cat">銷售</span><span class="src-pills"><span class="src-pill stanley">Stanley</span></span><span class="qa-badge tbd">待補</span></div>
+      <h2>外幣交易情況之處理與注意事項</h2>
+      <div class="verdict todo"><span class="lbl">待補 / TBD</span><p>尚待補齊。</p></div>
+    </article>
+
+    <div class="cat-sep" data-cat="sales">銷售・正向流程・交貨與出貨控制</div>
+
+    <article class="qa" data-cat="sales" data-person="kwei" data-src="kwei stanley" data-topics="t-1fbdde95a2eb6b58">
+      <div class="qa-head"><span class="qa-num">(17)</span><span class="qa-cat">銷售</span><span class="src-pills"><span class="src-pill person">Kwei</span><span class="src-pill stanley">Stanley</span></span><span class="qa-badge done">已回覆</span></div>
+      <h2>分批交貨與合併交貨之設定與操作</h2>
+      <div class="qsrc"><span class="qsrc-lbl">題目敘述</span>
+        <ul>
+          <li><b class="t-person">Kwei·原#20</b>如果要分批出貨,要改銷售訂單?還是交貨單?</li>
+          <li><b class="t-stanley">Stanley</b>分批交貨與合併交貨之設定與操作流程。</li>
+        </ul>
+      </div>
+      <div class="verdict"><span class="lbl">快速結論</span><p>已回覆:分批出貨是在「交貨單」處理,銷售訂單不必更動。</p></div>
+    </article>
+
+    <article class="qa" data-cat="sales" data-person="angel" data-src="angel">
+      <div class="qa-head"><span class="qa-num">(18)</span><span class="qa-cat">銷售</span><span class="src-pills"><span class="src-pill person">Angel</span></span><span class="qa-badge done">已回覆</span></div>
+      <h2>Angel-訂單協定時,各單據有不同交期,如何處理?</h2>
+      <div class="verdict"><span class="lbl">快速結論</span><p>已回覆:依「行(明細)」上的交期欄位進行設定,各列可各自帶交期。</p></div>
+    </article>
+
+    <article class="qa todo" data-cat="sales" data-person="angel" data-src="angel">
+      <div class="qa-head"><span class="qa-num">(19)</span><span class="qa-cat">銷售</span><span class="src-pills"><span class="src-pill person">Angel</span></span><span class="qa-badge tbd">待補</span></div>
+      <h2>Angel-訂單到交貨如何通知?</h2>
+      <div class="verdict todo"><span class="lbl">待補 / TBD</span><p>訂單到交貨的通知機制尚待補齊。</p></div>
+      <div class="note tip"><p><span class="lbl">討論方向</span></p>
+        <ul>
+          <li>系統內訊息／警示管理:業務新增銷售訂單後,發送訊息給倉管帳號,讓倉管可看到出貨單據。</li>
+          <li>外部溝通:用報表匯出 PDF 或 Excel,業務用 mail 自行通知倉管。</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="qa" data-cat="sales" data-person="angel" data-src="angel">
+      <div class="qa-head"><span class="qa-num">(20)</span><span class="qa-cat">銷售</span><span class="src-pills"><span class="src-pill person">Angel</span></span><span class="qa-badge done">已回覆</span></div>
+      <h2>Angel-角色?通常不是倉管決定要出什麼／出多少?</h2>
+      <div class="verdict"><span class="lbl">快速結論</span><p>已回覆:由業務交辦倉管執行出貨;出貨內容以銷售訂單／交貨單為準,倉管負責執行。</p></div>
+    </article>
+
+    <article class="qa todo" data-cat="sales" data-person="kwei" data-src="kwei stanley" data-topics="t-f3c22dbfe7925ad9">
+      <div class="qa-head"><span class="qa-num">(21)</span><span class="qa-cat">銷售</span><span class="src-pills"><span class="src-pill person">Kwei</span><span class="src-pill stanley">Stanley</span></span><span class="qa-badge tbd">待補</span></div>
+      <h2>交貨單「出貨數量」欄位之實際用途</h2>
+      <div class="qsrc"><span class="qsrc-lbl">題目敘述</span>
+        <ul>
+          <li><b class="t-person">Kwei·原#23</b>交貨單表格「出貨數量」欄位用意?</li>
+          <li><b class="t-stanley">Stanley</b>交貨單表身「出貨數量」欄位之實際用途。</li>
+        </ul>
+      </div>
+      <div class="verdict todo"><span class="lbl">待補 / TBD</span><p>「出貨數量」欄位的用意,尚待補齊。</p></div>
+    </article>
+
+    <article class="qa todo" data-cat="sales" data-person="kwei" data-src="kwei stanley" data-topics="t-c7559bd15fd90234">
+      <div class="qa-head"><span class="qa-num">(22)</span><span class="qa-cat">銷售</span><span class="src-pills"><span class="src-pill person">Kwei</span><span class="src-pill stanley">Stanley</span></span><span class="qa-badge tbd">待補</span></div>
+      <h2>交貨時批號指派與效期批號之處理</h2>
+      <div class="qsrc"><span class="qsrc-lbl">題目敘述</span>
+        <ul>
+          <li><b class="t-person">Kwei·原#49</b>項目批次號碼資訊,到期日是否為必填欄位?若未填寫到期日,系統如何預設自動選擇出貨順序?</li>
+          <li><b class="t-stanley">Stanley</b>交貨時「批號指派」之系統自動與手動規則。</li>
+          <li><b class="t-stanley">Stanley</b>若客戶指定效期批號天數時之系統處理方式。</li>
+        </ul>
+      </div>
+      <div class="verdict todo"><span class="lbl">待補 / TBD</span><p>到期日是否必填、未填時系統的預設出貨順序邏輯,尚待補齊。</p></div>
+      <div class="note warn"><p><span class="lbl">實務狀況</span>客戶要求送達貨品的有效期限至少大於 10 天,若到期日太近則客戶(通路)不願意接收。</p></div>
+    </article>
+
+    <article class="qa todo" data-cat="sales" data-person="kwei" data-src="kwei">
+      <div class="qa-head"><span class="qa-num">(23)</span><span class="qa-cat">銷售</span><span class="src-pills"><span class="src-pill person">Kwei</span></span><span class="qa-badge tbd">待補</span></div>
+      <h2>Kwei-目前設定交貨單成立後跳警示通知倉管,但撿貨作業應該要在交貨單成立前就通知?</h2>
+      <div class="verdict todo"><span class="lbl">待補 / TBD</span><p>待確認什麼時機點通知倉管最適合。</p></div>
+    </article>
+
+    <article class="qa" data-cat="sales" data-person="ping" data-src="ping stanley" data-topics="t-9ebccc07369731ac">
+      <div class="qa-head"><span class="qa-num">(24)</span><span class="qa-cat">銷售</span><span class="src-pills"><span class="src-pill person">Ping</span><span class="src-pill stanley">Stanley</span></span><span class="qa-badge done">已回覆</span></div>
+      <h2>跨期出貨之成本與收入認列時間差(過度科目)</h2>
+      <div class="qsrc"><span class="qsrc-lbl">題目敘述</span>
+        <ul>
+          <li><b class="t-person">Ping·原#34</b>A/R 發票,如果出貨至國外,成本與收的認列有時間差,該怎麼處理?</li>
+          <li><b class="t-stanley">Stanley</b>跨期出貨時導致成本與收入認列不對等之「已出貨科目」處理。</li>
+        </ul>
+      </div>
+      <div class="verdict"><span class="lbl">快速結論</span><p>已回覆:使用過度科目處理時間差。</p></div>
+      <div class="note warn"><p><span class="lbl">待確認</span>此題仍標 TBD,過度科目之設定與分錄細節待補齊確認。</p></div>
+    </article>
+
+    <div class="cat-sep" data-cat="sales">銷售・正向流程・訂金與預開單據</div>
+
+    <article class="qa todo" data-cat="sales" data-person="kwei ping" data-src="kwei ping stanley" data-topics="t-157649e081fc0d86 t-a1e308046fb0758a">
+      <div class="qa-head"><span class="qa-num">(25)</span><span class="qa-cat">銷售</span><span class="src-pills"><span class="src-pill person">Kwei</span><span class="src-pill person">Ping</span><span class="src-pill stanley">Stanley</span></span><span class="qa-badge tbd">待補</span></div>
+      <h2>A/R 訂金請求、訂金發票、預開發票之差異與使用時機</h2>
+      <div class="qsrc"><span class="qsrc-lbl">題目敘述</span>
+        <ul>
+          <li><b class="t-person">Kwei·原#30</b>A/R 訂金請求、A/R 訂金發票、A/R 預開發票差異及使用時機?</li>
+          <li><b class="t-person">Ping·原#35</b>A/R 訂金請求、A/R 訂金發票、預開發票差異及使用時機?</li>
+          <li><b class="t-stanley">Stanley</b>「訂金請求」、「訂金發票」與「AR 預開發票」三者之商業邏輯、定義與核心差異。</li>
+        </ul>
+      </div>
+      <div class="verdict todo"><span class="lbl">待補 / TBD(HW)</span><p>三種單據的差異與使用時機,尚待補齊。</p></div>
+    </article>
+
+    <div class="cat-sep" data-cat="sales">銷售・正向流程・開票與成本認列</div>
+
+    <article class="qa" data-cat="sales" data-person="angel" data-src="angel">
+      <div class="qa-head"><span class="qa-num">(26)</span><span class="qa-cat">銷售</span><span class="src-pills"><span class="src-pill person">Angel</span></span><span class="qa-badge done">已回覆</span></div>
+      <h2>Angel-業務如何得知已出貨未開發票?</h2>
+      <div class="verdict"><span class="lbl">快速結論</span><p>討論擴大:以文件關係圖示範說明,可由單據狀態辨識「已出貨、未開發票」。</p></div>
+    </article>
+
+    <article class="qa" data-cat="sales" data-person="angel" data-src="angel">
+      <div class="qa-head"><span class="qa-num">(27)</span><span class="qa-cat">銷售</span><span class="src-pills"><span class="src-pill person">Angel</span></span><span class="qa-badge done">已確認</span></div>
+      <h2>Angel-發票地址在哪裡顯示?</h2>
+      <div class="verdict"><span class="lbl">快速結論</span><p>已確認:為使用者範本設定導致欄位未出現。</p></div>
+    </article>
+
+    <article class="qa" data-cat="sales" data-person="kwei" data-src="kwei">
+      <div class="qa-head"><span class="qa-num">(28)</span><span class="qa-cat">銷售</span><span class="src-pills"><span class="src-pill person">Kwei</span></span><span class="qa-badge done">已示範</span></div>
+      <h2>Kwei-如果是服務類型銷售,新增銷售報價時,一定要輸入會計科目嗎?</h2>
+      <div class="verdict"><span class="lbl">快速結論</span><p>已示範:報價到交貨流程,皆不須輸入會計科目;但開立 A/R 發票時必須輸入會計科目。</p></div>
+    </article>
+
+    <article class="qa todo" data-cat="sales" data-person="kwei" data-src="kwei">
+      <div class="qa-head"><span class="qa-num">(29)</span><span class="qa-cat">銷售</span><span class="src-pills"><span class="src-pill person">Kwei</span></span><span class="qa-badge tbd">待排查</span></div>
+      <h2>Kwei-A/R 發票新增時,跳出錯誤訊息「找不到相符的紀錄-總帳科目」?</h2>
+      <div class="verdict todo"><span class="lbl">待補 / TBD</span><p>DEMO 當下未解決,後續處理排查原因。</p></div>
+      <div class="note warn"><p><span class="lbl">現場紀錄</span>發票內容由交貨單 273 帶出(客戶 KW_c002、項目 KWB002、KWP002)。</p></div>
+    </article>
+
+    <article class="qa" data-cat="sales" data-person="ping" data-src="ping">
+      <div class="qa-head"><span class="qa-num">(30)</span><span class="qa-cat">銷售</span><span class="src-pills"><span class="src-pill person">Ping</span></span><span class="qa-badge done">已回覆</span></div>
+      <h2>Ping-A/R 發票成立認發票,那成本是在哪個環節認列?</h2>
+      <div class="verdict"><span class="lbl">快速結論</span><p>已回覆:在交貨單的時候,以分錄認列成本。</p></div>
+    </article>
+
+    <article class="qa" data-cat="sales" data-person="ping" data-src="ping">
+      <div class="qa-head"><span class="qa-num">(31)</span><span class="qa-cat">銷售</span><span class="src-pills"><span class="src-pill person">Ping</span></span><span class="qa-badge done">已回覆</span></div>
+      <h2>Ping-未交訂單報表中,可以看出未結訂單中哪一列未結嗎?</h2>
+      <div class="verdict"><span class="lbl">快速結論</span><p>已回覆:尚需要直接點整張單進去看,方能知道是哪一列未結。</p></div>
+    </article>
+
+    <div class="cat-sep" data-cat="sales">銷售・逆向流程・銷退與貸項通知</div>
+
+    <article class="qa" data-cat="sales" data-person="angel" data-src="angel">
+      <div class="qa-head"><span class="qa-num">(32)</span><span class="qa-cat">銷售</span><span class="src-pills"><span class="src-pill person">Angel</span></span><span class="qa-badge done">已回覆</span></div>
+      <h2>Angel-銷售退貨請求的角色?</h2>
+      <div class="verdict"><span class="lbl">快速結論</span><p>已回覆:業務。</p></div>
+    </article>
+
+    <article class="qa" data-cat="sales" data-person="angel" data-src="angel">
+      <div class="qa-head"><span class="qa-num">(33)</span><span class="qa-cat">銷售</span><span class="src-pills"><span class="src-pill person">Angel</span></span><span class="qa-badge done">已回覆</span></div>
+      <h2>Angel-銷售退貨的角色?</h2>
+      <div class="verdict"><span class="lbl">快速結論</span><p>已回覆:倉管。</p></div>
+    </article>
+
+    <article class="qa" data-cat="sales" data-person="kwei" data-src="kwei">
+      <div class="qa-head"><span class="qa-num">(34)</span><span class="qa-cat">銷售</span><span class="src-pills"><span class="src-pill person">Kwei</span></span><span class="qa-badge done">已回覆</span></div>
+      <h2>Kwei-倉管要自行找到銷售退貨請求,並「複製至」銷售退貨單嗎?</h2>
+      <div class="verdict"><span class="lbl">快速結論</span><p>已回覆:實務上倉管不會去找銷售退貨請求,會直接開空白銷售退貨單,並使用「複製自」帶入銷售退貨請求,確認退貨請求數量與實際收貨量一致。</p></div>
+    </article>
+
+    <article class="qa" data-cat="sales" data-person="angel" data-src="angel">
+      <div class="qa-head"><span class="qa-num">(35)</span><span class="qa-cat">銷售</span><span class="src-pills"><span class="src-pill person">Angel</span></span><span class="qa-badge done">已示範</span></div>
+      <h2>Angel-尚未開發票、有出又有退,調整完前面單據後最後再走 A/R 發票一次結帳,操作程序沒帶到,可操作一遍?</h2>
+      <div class="verdict"><span class="lbl">快速結論</span><p>補充示範:完成「已出貨 → 再退貨 → 最後結帳到 A/R 發票」的完整程序。</p></div>
+    </article>
+
+    <article class="qa todo" data-cat="sales" data-person="kwei" data-src="kwei stanley" data-topics="t-ecb4b584f671c117">
+      <div class="qa-head"><span class="qa-num">(36)</span><span class="qa-cat">銷售</span><span class="src-pills"><span class="src-pill person">Kwei</span><span class="src-pill stanley">Stanley</span></span><span class="qa-badge tbd">待補</span></div>
+      <h2>無來源文件之銷售退貨:成本如何決定?</h2>
+      <div class="qsrc"><span class="qsrc-lbl">題目敘述</span>
+        <ul>
+          <li><b class="t-person">Kwei·原#29</b>沒有來源的文件進行銷售退貨,成本如何決定?</li>
+          <li><b class="t-stanley">Stanley</b>在沒有來源文件可供對照的銷退狀況下,系統如何決定退貨成本。</li>
+        </ul>
+      </div>
+      <div class="verdict todo"><span class="lbl">待補 / TBD(HW)</span><p>舉例:兩批進價 1000 與 1200,退貨成本的依據為何?</p></div>
+    </article>
+
+    <article class="qa" data-cat="sales" data-person="kwei" data-src="kwei">
+      <div class="qa-head"><span class="qa-num">(37)</span><span class="qa-cat">銷售</span><span class="src-pills"><span class="src-pill person">Kwei</span></span><span class="qa-badge done">已回覆</span></div>
+      <h2>Kwei-開立 A/R 發票後,銷售退貨請求是否還能複製自當時的交貨單?</h2>
+      <div class="verdict"><span class="lbl">快速結論</span><p>已回覆:因已開立 A/R 發票,原始交貨單狀態會改為「已結」,後續無法再被引用。</p></div>
+    </article>
+
+    <article class="qa" data-cat="sales" data-person="kwei ping" data-src="kwei ping" data-topics="t-a73c9255ec5149e2 t-5e466e222c658a89">
+      <div class="qa-head"><span class="qa-num">(38)</span><span class="qa-cat">銷售</span><span class="src-pills"><span class="src-pill person">Kwei</span><span class="src-pill person">Ping</span></span><span class="qa-badge done">已回覆</span></div>
+      <h2>新增「A/R 貸項通知單」的角色是誰?</h2>
+      <div class="qsrc"><span class="qsrc-lbl">題目敘述</span>
+        <ul>
+          <li><b class="t-person">Kwei·原#28</b>新增「A/R 貸項通知單」的角色是誰?</li>
+          <li><b class="t-person">Ping·原#36</b>A/R 貸項成立的角色為何?</li>
+        </ul>
+      </div>
+      <div class="verdict"><span class="lbl">快速結論</span><p>已回覆:財務同仁。</p><p>已回覆:會是會計、財務角色。</p></div>
+    </article>
+
+    <article class="qa todo" data-cat="sales" data-person="ping" data-src="ping">
+      <div class="qa-head"><span class="qa-num">(39)</span><span class="qa-cat">銷售</span><span class="src-pills"><span class="src-pill person">Ping</span></span><span class="qa-badge tbd">待補</span></div>
+      <h2>Ping-已收款之交易,再次成立 A/R 貸項通知是否合理?</h2>
+      <div class="verdict todo"><span class="lbl">待補 / TBD</span><p>回覆當下未理解提問內容,需再麻煩 Ping 回覆釐清問題後,才能評估已收款交易再次成立 A/R 貸項通知的合理性。</p></div>
+    </article>
+
+    <article class="qa todo" data-cat="sales" data-person="stanley" data-src="stanley">
+      <div class="qa-head"><span class="qa-num">(40)</span><span class="qa-cat">銷售</span><span class="src-pills"><span class="src-pill stanley">Stanley</span></span><span class="qa-badge tbd">待補</span></div>
+      <h2>銷退單據採「不含數量過帳」(純退錢 / 辦理退貨)之操作與分錄影響</h2>
+      <div class="verdict todo"><span class="lbl">待補 / TBD</span><p>尚待補齊。</p></div>
+    </article>
+
+    <article class="qa todo" data-cat="sales" data-person="stanley" data-src="stanley">
+      <div class="qa-head"><span class="qa-num">(41)</span><span class="qa-cat">銷售</span><span class="src-pills"><span class="src-pill stanley">Stanley</span></span><span class="qa-badge tbd">待補</span></div>
+      <h2>財務人員直接建立「AR 貸項通知單」時,若不知道序號/批號資訊應如何處理</h2>
+      <div class="verdict todo"><span class="lbl">待補 / TBD</span><p>尚待補齊。</p></div>
+    </article>
+
+    <div class="cat-sep" data-cat="inv">庫存流程・收發貨與成本決定</div>
+
+    <article class="qa" data-cat="inv" data-person="angel" data-src="angel">
+      <div class="qa-head"><span class="qa-num">(42)</span><span class="qa-cat">庫存流程</span><span class="src-pills"><span class="src-pill person">Angel</span></span><span class="qa-badge done">已示範</span></div>
+      <h2>Angel-批號可以分批?</h2>
+      <div class="verdict"><span class="lbl">快速結論</span><p>已示範:可以拆分。</p></div>
+    </article>
+
+    <article class="qa" data-cat="inv" data-person="angel" data-src="angel">
+      <div class="qa-head"><span class="qa-num">(43)</span><span class="qa-cat">庫存流程</span><span class="src-pills"><span class="src-pill person">Angel</span></span><span class="qa-badge done">已回覆</span></div>
+      <h2>Angel-銷售退貨過帳後已入庫,可以查數字?</h2>
+      <div class="verdict"><span class="lbl">快速結論</span><p>已回覆:利用「存貨過帳報表」進行查詢。</p></div>
+    </article>
+
+    <article class="qa" data-cat="inv" data-person="angel" data-src="angel">
+      <div class="qa-head"><span class="qa-num">(44)</span><span class="qa-cat">庫存流程</span><span class="src-pills"><span class="src-pill person">Angel</span></span><span class="qa-badge done">已回覆</span></div>
+      <h2>Angel-庫存收貨是否只影響數量?</h2>
+      <div class="verdict"><span class="lbl">快速結論</span><p>已回覆:包含數量、成本都影響。</p></div>
+    </article>
+
+    <article class="qa" data-cat="inv" data-person="kwei" data-src="kwei">
+      <div class="qa-head"><span class="qa-num">(45)</span><span class="qa-cat">庫存流程</span><span class="src-pills"><span class="src-pill person">Kwei</span></span><span class="qa-badge done">已回覆</span></div>
+      <h2>Kwei-銷售退貨有批號的項目,批號選擇沒有跳出預設的批號?</h2>
+      <div class="verdict"><span class="lbl">快速結論</span><p>Stanley 說明:因這張退貨單是空白新開、沒有連結之前相關單據,系統不會自動帶出前單據的批號資料。</p></div>
+    </article>
+
+    <article class="qa todo" data-cat="inv" data-person="kwei" data-src="kwei">
+      <div class="qa-head"><span class="qa-num">(46)</span><span class="qa-cat">庫存流程</span><span class="src-pills"><span class="src-pill person">Kwei</span></span><span class="qa-badge tbd">待補</span></div>
+      <h2>Kwei-存貨發貨單的項目單價採用價目表「上次採購價格」會有什麼影響?</h2>
+      <div class="verdict todo"><span class="lbl">待補 / TBD</span><p>發貨單單價採用價目表「上次採購價格」的影響,尚待補齊。</p></div>
+    </article>
+
+    <article class="qa todo" data-cat="inv" data-person="kwei" data-src="kwei stanley" data-topics="t-b929731936cfcb8f">
+      <div class="qa-head"><span class="qa-num">(47)</span><span class="qa-cat">庫存流程</span><span class="src-pills"><span class="src-pill person">Kwei</span><span class="src-pill stanley">Stanley</span></span><span class="qa-badge tbd">待補</span></div>
+      <h2>存貨收貨單價採用「上次採購價格」之合理性</h2>
+      <div class="qsrc"><span class="qsrc-lbl">題目敘述</span>
+        <ul>
+          <li><b class="t-person">Kwei·原#51</b>存貨收貨單的項目單價採用「上次採購價格」合理嗎?</li>
+          <li><b class="t-stanley">Stanley</b>存貨收貨單價若以「上次採購價」作為成本依據,其合理性與實務評估。</li>
+        </ul>
+      </div>
+      <div class="verdict todo"><span class="lbl">待補 / TBD</span><p>收貨單單價採用「上次採購價格」的合理性,尚待補齊。</p></div>
+    </article>
+
+    <article class="qa" data-cat="inv" data-person="angel" data-src="angel stanley" data-topics="t-cf686fc6b3cab9f7">
+      <div class="qa-head"><span class="qa-num">(48)</span><span class="qa-cat">庫存流程</span><span class="src-pills"><span class="src-pill person">Angel</span><span class="src-pill stanley">Stanley</span></span><span class="qa-badge done">已回覆</span></div>
+      <h2>庫存收發貨之預設科目與金額</h2>
+      <div class="qsrc"><span class="qsrc-lbl">題目敘述</span>
+        <ul>
+          <li><b class="t-person">Angel·原#44</b>庫存收發貨的預設科目?預設金額?</li>
+          <li><b class="t-stanley">Stanley</b>存貨收貨時,會計科目代碼之決定機制。</li>
+          <li><b class="t-stanley">Stanley</b>發貨時項目成本之決定機制。</li>
+        </ul>
+      </div>
+      <div class="verdict"><span class="lbl">快速結論</span><p>已回覆:收貨科目以各項目所屬存貨群組的預設帶出;出庫金額採用當下的平均成本。</p></div>
+    </article>
+
+    <article class="qa todo" data-cat="inv" data-person="ping" data-src="ping stanley" data-topics="t-b2380f5f5eec1537">
+      <div class="qa-head"><span class="qa-num">(49)</span><span class="qa-cat">庫存流程</span><span class="src-pills"><span class="src-pill person">Ping</span><span class="src-pill stanley">Stanley</span></span><span class="qa-badge tbd">待補</span></div>
+      <h2>存貨狀態「已承約」與「已訂貨」之定義與來源明細</h2>
+      <div class="qsrc"><span class="qsrc-lbl">題目敘述</span>
+        <ul>
+          <li><b class="t-person">Ping·原#54</b>存貨狀態中,「已承約」與「已訂貨」各自定義與來源明細?</li>
+          <li><b class="t-stanley">Stanley</b>「已訂貨」與「已承約」之定義差別及來源明細追溯。</li>
+        </ul>
+      </div>
+      <div class="verdict todo"><span class="lbl">待補 / TBD</span><p>「已承約」與「已訂貨」的定義與來源明細,尚待補齊。</p></div>
+    </article>
+
+    <div class="cat-sep" data-cat="inv">庫存流程・調撥與盤點作業</div>
+
+    <article class="qa" data-cat="inv" data-person="angel" data-src="angel">
+      <div class="qa-head"><span class="qa-num">(50)</span><span class="qa-cat">庫存流程</span><span class="src-pills"><span class="src-pill person">Angel</span></span><span class="qa-badge done">已回覆</span></div>
+      <h2>Angel-庫存調撥資訊如何通知,請求單是否就是倉管檢貨單?</h2>
+      <div class="verdict"><span class="lbl">快速結論</span><p>已回覆:可以此應用(以調撥請求單作為倉管檢貨依據)。</p></div>
+    </article>
+
+    <article class="qa" data-cat="inv" data-person="ping" data-src="ping">
+      <div class="qa-head"><span class="qa-num">(51)</span><span class="qa-cat">庫存流程</span><span class="src-pills"><span class="src-pill person">Ping</span></span><span class="qa-badge done">已示範</span></div>
+      <h2>Ping-庫存調撥請求時,就需要先設定批號或序號嗎?角色是誰?</h2>
+      <div class="verdict"><span class="lbl">快速結論</span><p>已示範:庫存調撥請求時需先設定批號或序號(角色與操作現場已示範)。</p></div>
+    </article>
+
+    <article class="qa todo" data-cat="inv" data-person="kwei" data-src="kwei stanley" data-topics="t-5ad3a2047e01c930">
+      <div class="qa-head"><span class="qa-num">(52)</span><span class="qa-cat">庫存流程</span><span class="src-pills"><span class="src-pill person">Kwei</span><span class="src-pill stanley">Stanley</span></span><span class="qa-badge tbd">待補</span></div>
+      <h2>庫存調撥是否產生會計分錄?</h2>
+      <div class="qsrc"><span class="qsrc-lbl">題目敘述</span>
+        <ul>
+          <li><b class="t-person">Kwei·原#53</b>庫存調撥會產生分錄嗎?</li>
+          <li><b class="t-stanley">Stanley</b>庫存調撥是否會產生會計分錄(區分按會計科目與是否分倉處理)。</li>
+        </ul>
+      </div>
+      <div class="verdict todo"><span class="lbl">待補 / TBD</span><p>庫存調撥是否產生分錄,尚待補齊。</p></div>
+    </article>
+
+    <article class="qa todo" data-cat="inv" data-person="angel" data-src="angel stanley" data-topics="t-ee383d4253185684 t-244afc9cfa666aa7">
+      <div class="qa-head"><span class="qa-num">(53)</span><span class="qa-cat">庫存流程</span><span class="src-pills"><span class="src-pill person">Angel</span><span class="src-pill stanley">Stanley</span></span><span class="qa-badge done">已回覆</span><span class="qa-badge tbd">待補</span></div>
+      <h2>盤點「凍結」選項:影響範圍與操作方式</h2>
+      <div class="qsrc"><span class="qsrc-lbl">題目敘述</span>
+        <ul>
+          <li><b class="t-person">Angel·原#46</b>盤點的凍結選項,會影響銷售過帳?</li>
+          <li><b class="t-person">Angel·原#47</b>凍結選項要逐筆勾選／取消?</li>
+          <li><b class="t-stanley">Stanley</b>盤點作業中「盤點凍結」功能之說明與應用。</li>
+        </ul>
+      </div>
+      <div class="verdict"><span class="lbl">快速結論</span><p>已回覆:不會影響新增銷售訂單,但會限制新增交貨單。</p></div>
+      <div class="verdict todo"><span class="lbl">待補 / TBD</span><p>凍結選項的勾選／取消方式,尚待補齊。</p></div>
+      <div class="note tip"><p><span class="lbl">現場發現</span></p>
+        <ul>
+          <li>盤點畫面中可直接雙擊「凍結」欄位表頭,全部勾選或取消凍結。</li>
+          <li>存貨過帳後會直接取消凍結。</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="qa todo" data-cat="inv" data-person="angel ping" data-src="angel ping stanley" data-topics="t-ff58bd062573974b t-691a40aac93d2ad4">
+      <div class="qa-head"><span class="qa-num">(54)</span><span class="qa-cat">庫存流程</span><span class="src-pills"><span class="src-pill person">Angel</span><span class="src-pill person">Ping</span><span class="src-pill stanley">Stanley</span></span><span class="qa-badge tbd">待補</span></div>
+      <h2>存貨盤點／過帳作業角色與覆盤功能</h2>
+      <div class="qsrc"><span class="qsrc-lbl">題目敘述</span>
+        <ul>
+          <li><b class="t-person">Angel·原#48</b>存貨盤點／過帳作業角色?以序號／批號為例</li>
+          <li><b class="t-person">Ping·原#56</b>存貨盤點的覆盤功能在哪裡?</li>
+          <li><b class="t-stanley">Stanley</b>盤點作業、存貨過帳及「複盤功能」之確認與實作流程。</li>
+        </ul>
+      </div>
+      <div class="verdict todo"><span class="lbl">待補 / TBD</span><p>存貨盤點／過帳作業的角色分工,尚待補齊。</p></div>
+      <div class="note tip"><p><span class="lbl">討論方向</span>盤點執行(倉管、現場人員):負責實體清點、抄錄或掃描批號／序號與數量,建立「庫存盤點單」(只記錄、不改帳)。</p></div>
+      <div class="verdict todo"><span class="lbl">待補 / TBD</span><p>存貨盤點「覆盤」功能的位置,尚待補齊。</p></div>
+    </article>
+
+  </main>
+
+  <footer class="page">
+    <p>本頁依 2026-12-24 DEMO 會議 QA 原始紀錄(提問人 Angel/Kwei/Ping)與 Stanley 提問清單(標記 Stanley)整併;相同或類似題目合併為同一筆,各來源題目敘述分別條列。「已回覆／已示範／已確認」題目為現場結論轉錄,「待補 / TBD」題目待補齊。選單與視窗名稱依版本與在地化略有差異,關鍵設定建議在測試系統驗證。</p>
+    <p>整理日期:2026-12-28 · SAP_B1_Learning 學習筆記 · 系統觀念提醒、演示重點與優缺點評讀另見備忘檔(sap-b1-demo-notes-20261224.html)。</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var catChips = Array.prototype.slice.call(document.querySelectorAll(".chip[data-cat]"));
+  var srcChips = Array.prototype.slice.call(document.querySelectorAll(".chip[data-src]"));
+  var cards = Array.prototype.slice.call(document.querySelectorAll("#list .qa"));
+  var seps = Array.prototype.slice.call(document.querySelectorAll("#list .cat-sep"));
+  var count = document.getElementById("count");
+  var activeCat = "all";
+  var activeSrc = "all";
+
+  // 分類 × 來源雙維度篩選:兩個維度皆為「全部」時顯示全部卡片
+  function apply() {
+    var shown = 0;
+    cards.forEach(function (card) {
+      var srcs = (card.getAttribute("data-src") || "").split(" ");
+      var hide = (activeCat !== "all" && card.getAttribute("data-cat") !== activeCat) ||
+                 (activeSrc !== "all" && srcs.indexOf(activeSrc) === -1);
+      card.hidden = hide;
+      if (!hide) shown++;
+    });
+    // 群組標題:該標題下至少有一張可見卡片時才顯示
+    seps.forEach(function (sep) {
+      var any = false;
+      var node = sep.nextElementSibling;
+      while (node && !node.classList.contains("cat-sep")) {
+        if (node.classList.contains("qa") && !node.hidden) { any = true; break; }
+        node = node.nextElementSibling;
+      }
+      sep.hidden = !any;
+    });
+    count.textContent = "共 " + shown + " 題";
+    fitTitles();
+  }
+
+  function bindChips(chips, which) {
+    chips.forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        chips.forEach(function (c) {
+          var active = c === chip;
+          c.classList.toggle("active", active);
+          c.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+        if (which === "cat") activeCat = chip.getAttribute("data-cat");
+        else activeSrc = chip.getAttribute("data-src");
+        apply();
+      });
+    });
+  }
+  bindChips(catChips, "cat");
+  bindChips(srcChips, "src");
+
+  // 主題單行顯示:超出卡片寬度時逐級縮小字級(下限 13px);
+  // 達下限仍放不下(如窄螢幕)則還原折行,避免溢出
+  var titles = Array.prototype.slice.call(document.querySelectorAll("#list article.qa h2"));
+  var TITLE_MIN_FS = 13;
+
+  function fitTitle(el) {
+    el.style.whiteSpace = "";
+    el.style.fontSize = "";
+    if (!el.clientWidth) return;
+    var fs = parseFloat(window.getComputedStyle(el).fontSize);
+    el.style.whiteSpace = "nowrap";
+    while (fs > TITLE_MIN_FS && el.scrollWidth > el.clientWidth + 1) {
+      fs -= 0.5;
+      el.style.fontSize = fs + "px";
+    }
+    if (el.scrollWidth > el.clientWidth + 1) {
+      el.style.whiteSpace = "";
+      el.style.fontSize = "";
+    }
+  }
+
+  function fitTitles() {
+    titles.forEach(fitTitle);
+  }
+
+  var resizeTimer = null;
+  window.addEventListener("resize", function () {
+    if (resizeTimer) clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(fitTitles, 150);
+  });
+
+  // 網頁字型載入完成後重新量測,避免以備援字型計算誤差
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(fitTitles);
+  }
+
+  fitTitles();
+})();
+</script>
+
+<!-- 補充說明元件:部署 Worker 後,把 data-api 改成你的 Worker 網址(部署步驟見 README.md) -->
+<link rel="stylesheet" href="comments.css">
+<script src="comments.js" data-api="https://sap-b1-comments.mioz-ku.workers.dev" defer></script>
+</body>
+</html>

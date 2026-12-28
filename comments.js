@@ -6,6 +6,8 @@
  *  - 匿名輸入(暱稱可留白);支援 Ctrl+V 貼上截圖或選檔上傳
  *  - 送出後立即顯示;重新整理頁面可載入他人的補充
  *  - 主題 id 以「分類+提問人+標題」雜湊產生,卡片重新編號不影響既有評論
+ *  - 整併卡可用 data-topics="t-…" 掛載歷史主題:一併顯示被整併原題的補充說明
+ *    (歷史主題唯讀併入顯示;新留言仍發到卡片本身的主題)
  *  - 延遲載入:滾動到卡片附近才讀取該題評論,減少請求
  *
  * 部署:
@@ -65,6 +67,16 @@
       });
     }
     return Promise.resolve("t-" + fallbackHash(raw) + fallbackHash(raw.split("").reverse().join("")));
+  }
+
+  // 整併卡的歷史主題(被整併原題的主題 id),來自 data-topics 屬性(空格分隔)
+  function extraTopics(article) {
+    var raw = article.getAttribute("data-topics") || "";
+    var out = [];
+    raw.split(/\s+/).forEach(function (t) {
+      if (/^t-[0-9a-f]{16}$/.test(t) && out.indexOf(t) === -1) out.push(t);
+    });
+    return out;
   }
 
   /* ---------- 单则评论渲染 ---------- */
@@ -253,10 +265,11 @@
         .catch(function () { submit.disabled = false; setMsg("無法連接伺服器"); });
     });
 
-    // 载入该主题评论(延遲到滚近时才执行)
+    // 載入評論(延遲到滾近時才執行):卡片本身主題 + data-topics 歷史主題,合併依時間排序
     function load() {
       if (state.loaded) return;
       state.loaded = true;
+      var extras = extraTopics(article);
       topicId(article).then(function (tid) {
         state.topic = tid;
         if (!API_BASE) {
@@ -266,15 +279,26 @@
           submit.disabled = true;
           return;
         }
-        return fetch(API_BASE + "/comments?topic=" + encodeURIComponent(tid))
-          .then(function (r) { return r.json(); })
-          .then(function (j) {
-            (j.comments || []).forEach(function (c) {
-              list.appendChild(renderComment(c, tid, updateCount));
-            });
-            updateCount();
-          })
-          .catch(function () { setMsg("無法連接補充說明伺服器"); });
+        var topics = [tid];
+        extras.forEach(function (t) { if (topics.indexOf(t) === -1) topics.push(t); });
+        var failed = false;
+        return Promise.all(topics.map(function (t) {
+          return fetch(API_BASE + "/comments?topic=" + encodeURIComponent(t))
+            .then(function (r) { return r.json(); })
+            .then(function (j) { return { topic: t, comments: j.comments || [] }; })
+            .catch(function () { failed = true; return { topic: t, comments: [] }; });
+        })).then(function (results) {
+          var all = [];
+          results.forEach(function (res) {
+            res.comments.forEach(function (c) { all.push({ c: c, topic: res.topic }); });
+          });
+          all.sort(function (a, b) {
+            return String(b.c.created_at || "").localeCompare(String(a.c.created_at || ""));
+          });
+          all.forEach(function (it) { list.appendChild(renderComment(it.c, it.topic, updateCount)); });
+          updateCount();
+          if (failed) setMsg("部分補充說明載入失敗");
+        });
       });
     }
 
