@@ -25,6 +25,9 @@
   var ADMIN_MODE = /[?&]admin=1(&|$)/.test(location.search);
   var MAX_IMAGES = 3;                    // 每則最多圖片數(與 Worker 一致)
   var MAX_IMAGE_BYTES = 2 * 1024 * 1024; // 單張圖片上限 2MB
+  var VERSION = "20261228";              // 腳本版本:HTML 以 ?v= 參數引用以繞過瀏覽器/CDN 快取;
+                                         // 更新本檔時需同步抬版本號,並改 HTML 的 ?v= 值
+  try { window.QA_COMMENTS_VERSION = VERSION; console.info("comments.js v" + VERSION); } catch (e) {}
 
   /* ---------- 小工具 ---------- */
 

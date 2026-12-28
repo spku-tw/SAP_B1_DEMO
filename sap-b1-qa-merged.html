@@ -774,7 +774,8 @@ footer.page p { margin: 0 0 4px; }
 </script>
 
 <!-- 補充說明元件:部署 Worker 後,把 data-api 改成你的 Worker 網址(部署步驟見 README.md) -->
+<!-- comments.js 帶 ?v= 版本參數繞過瀏覽器/CDN 快取;更新 comments.js 時需同步抬 ?v= 與檔內 VERSION -->
 <link rel="stylesheet" href="comments.css">
-<script src="comments.js" data-api="https://sap-b1-comments.mioz-ku.workers.dev" defer></script>
+<script src="comments.js?v=20261228" data-api="https://sap-b1-comments.mioz-ku.workers.dev" defer></script>
 </body>
 </html>
