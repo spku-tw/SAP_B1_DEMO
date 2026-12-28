@@ -1,0 +1,94 @@
+/* 補充說明元件樣式(搭配 comments.js)— 沿用 QA 頁的 SAP 藍主題變數,深淺色模式自動對應 */
+.qa-comments {
+  border-top: 1px dashed var(--line);
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 0.92rem;
+  min-width: 0;
+}
+
+.qc-head { display: flex; align-items: baseline; gap: 8px; }
+.qc-title { font-weight: 700; color: var(--accent-ink); font-size: 0.85rem; letter-spacing: 0.06em; }
+.qc-count { color: var(--muted); font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+
+/* --- 評論列表 --- */
+.qc-list { display: flex; flex-direction: column; gap: 10px; }
+.qc-item {
+  background: var(--code-bg);
+  border-radius: 10px;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.qc-meta { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.qc-author { font-weight: 700; color: var(--accent-ink); font-size: 0.85rem; }
+.qc-time { color: var(--muted); font-size: 0.75rem; }
+.qc-body { white-space: pre-wrap; word-break: break-word; min-width: 0; }
+.qc-img { max-width: 100%; border-radius: 8px; border: 1px solid var(--line); cursor: zoom-in; }
+.qc-del {
+  align-self: flex-end;
+  font: inherit; font-size: 0.75rem;
+  color: var(--muted); background: none;
+  border: 1px solid var(--line); border-radius: 999px;
+  padding: 1px 10px; cursor: pointer;
+}
+.qc-del:hover { color: #c0392b; border-color: #c0392b; }
+
+/* --- 輸入表單 --- */
+.qc-form { display: flex; flex-direction: column; gap: 8px; }
+.qc-form input.qc-nick,
+.qc-form textarea.qc-text {
+  font: inherit;
+  background: var(--surface);
+  color: var(--fg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 7px 12px;
+  width: 100%;
+  box-sizing: border-box;
+}
+.qc-form textarea.qc-text { resize: vertical; min-height: 64px; }
+.qc-form input.qc-nick:focus-visible,
+.qc-form textarea.qc-text:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.qc-form input:disabled,
+.qc-form textarea:disabled { opacity: 0.6; }
+
+/* 圖片預覽縮圖 */
+.qc-previews { display: flex; flex-wrap: wrap; gap: 8px; }
+.qc-thumb {
+  position: relative;
+  width: 96px; height: 96px;
+  border-radius: 8px; overflow: hidden;
+  border: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--muted); font-size: 0.75rem;
+  background: var(--surface);
+}
+.qc-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.qc-thumb-rm {
+  position: absolute; top: 2px; right: 2px;
+  width: 22px; height: 22px; border-radius: 50%;
+  border: none; background: rgba(0, 0, 0, 0.55); color: #fff;
+  font-size: 14px; line-height: 1; cursor: pointer;
+}
+
+.qc-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.qc-pick {
+  font-size: 0.82rem; color: var(--accent);
+  border: 1px dashed var(--accent); border-radius: 999px;
+  padding: 4px 12px; cursor: pointer;
+}
+.qc-pick input { display: none; }
+.qc-submit {
+  font: inherit; font-size: 0.85rem;
+  background: var(--accent); color: var(--on-accent);
+  border: none; border-radius: 999px;
+  padding: 5px 18px; cursor: pointer;
+}
+.qc-submit:hover { background: var(--accent-ink); }
+.qc-submit:disabled { opacity: 0.6; cursor: wait; }
+.qc-msg { font-size: 0.8rem; color: var(--warn); min-height: 1.2em; }
